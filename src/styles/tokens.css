@@ -1,0 +1,35 @@
+:root {
+  /* Core palette */
+  --color-paper: #FFF8EC;
+  --color-paper-warm: #FFF1D6;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E1B3A;
+  --color-ink-muted: #55507A;
+
+  /* Quantum & character tokens */
+  --color-ket-zero: #3A9BFF;
+  --color-ket-one: #FF9A1F;
+  --color-superposition: linear-gradient(135deg, #3A9BFF 0 50%, #FF9A1F 50% 100%);
+  --color-alice: #FF5C7A;
+  --color-bob: #14C9A0;
+  --color-entangle: #7B5CFF;
+  --color-success: #3DDC84;
+  --color-warning: #FFD23F;
+
+  /* Chunky comic-physics geometry */
+  --outline-width: 3px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-hard-sm: 3px 3px 0px var(--color-ink);
+  --shadow-hard: 5px 5px 0px var(--color-ink);
+  --shadow-hard-lg: 7px 7px 0px var(--color-ink);
+
+  /* Typography */
+  --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-ui: 220ms;
+}
