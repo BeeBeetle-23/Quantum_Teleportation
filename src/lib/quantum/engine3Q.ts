@@ -301,6 +301,16 @@ export function applyBobCorrection(
 }
 
 /**
+ * Human-readable fix needed by Bob for classical bits (bit1, bit2).
+ */
+export function describeRequiredFix(bit1: 0 | 1, bit2: 0 | 1): string {
+  if (bit1 === 0 && bit2 === 0) return 'no gates (None)';
+  if (bit1 === 0 && bit2 === 1) return 'X only';
+  if (bit1 === 1 && bit2 === 0) return 'Z only';
+  return 'X, then Z';
+}
+
+/**
  * Simulate one full teleportation run (Alice CNOT + H + measure, optional Bob fix).
  */
 export function runTeleportationRun(

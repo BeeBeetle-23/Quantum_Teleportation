@@ -57,11 +57,11 @@ export function BlochSphereFallback({ angles, targetAngles }: BlochSphereFallbac
       {/* Poles */}
       <circle cx={cx} cy={cy - r} r="8" fill="#3A9BFF" stroke="#1E1B3A" strokeWidth="2.5" />
       <text x={cx + 12} y={cy - r + 5} fontSize="13" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">
-        |0&gt;
+        |0⟩
       </text>
       <circle cx={cx} cy={cy + r} r="8" fill="#FF9A1F" stroke="#1E1B3A" strokeWidth="2.5" />
       <text x={cx + 12} y={cy + r + 5} fontSize="13" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">
-        |1&gt;
+        |1⟩
       </text>
 
       {targetTip && (

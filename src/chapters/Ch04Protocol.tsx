@@ -268,7 +268,7 @@ export function Ch04Protocol({
             <Badge color="#FFD23F">Beat 2 · Gate Toolbox</Badge>
             <Badge color={starPredictHH ? '#3DDC84' : '#FFF1D6'}>
               <StarIcon filled={starPredictHH} className="w-4 h-4" />
-              {starPredictHH ? 'Checkpoint Done!' : 'Goal: Predict H twice on |0>'}
+              {starPredictHH ? 'Checkpoint Done!' : 'Goal: Predict H twice on |0⟩'}
             </Badge>
           </div>
 
@@ -299,7 +299,7 @@ export function Ch04Protocol({
                     H (Hadamard): Mix—and un-mix!
                   </h3>
                   <p className="text-sm font-bold text-[#55507A] m-0">
-                    Turns <span className="font-mono">|0&gt;</span> into a 50/50 mix. Apply it <strong>twice</strong> and it always snaps back to <span className="font-mono">|0&gt;</span>!
+                    Turns <span className="font-mono">|0⟩</span> into a 50/50 mix. Apply it <strong>twice</strong> and it always snaps back to <span className="font-mono">|0⟩</span>!
                   </p>
                 </div>
                 <button
@@ -312,7 +312,7 @@ export function Ch04Protocol({
                   className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#55507A] hover:text-[#1E1B3A] cursor-pointer px-2 py-1"
                 >
                   <ResetIcon className="w-3.5 h-3.5" />
-                  Reset |0&gt;
+                  Reset |0⟩
                 </button>
               </div>
 
@@ -358,7 +358,7 @@ export function Ch04Protocol({
               </div>
 
               <p className="text-sm font-bold text-[#1E1B3A] m-0">
-                A coin flipped twice is still random, but a <span className="font-mono">|0&gt;</span> qubit put through <span className="font-mono">H</span> twice always comes back to <span className="font-mono">0</span>. So superposition is not a hidden coin flip!
+                A coin flipped twice is still random, but a <span className="font-mono">|0⟩</span> qubit put through <span className="font-mono">H</span> twice always comes back to <span className="font-mono">0</span>. So superposition is not a hidden coin flip!
               </p>
             </div>
           )}
@@ -366,14 +366,14 @@ export function Ch04Protocol({
           {activeGate === 'X' && (
             <div className="p-4 sm:p-5 rounded-[18px] bg-[#FFF8EC] border-[3px] border-[#1E1B3A] space-y-3">
               <h3 className="font-display text-xl font-bold text-[#1E1B3A] m-0">
-                X (Bit Flip): Swaps |0&gt; and |1&gt;
+                X (Bit Flip): Swaps |0⟩ and |1⟩
               </h3>
               <p className="text-sm font-bold text-[#55507A] m-0">
                 Like a classical NOT gate—flips North pole ↔ South pole.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <span className="font-mono text-base font-bold px-3 py-1.5 rounded-[12px] bg-[#FFFFFF] border-[2.5px] border-[#1E1B3A]">
-                  Current: {Math.round(xDemoView.p0 * 100)}% |0&gt; · {Math.round(xDemoView.p1 * 100)}% |1&gt;
+                  Current: {Math.round(xDemoView.p0 * 100)}% |0⟩ · {Math.round(xDemoView.p1 * 100)}% |1⟩
                 </span>
                 <Button variant="warning" size="sm" onClick={() => setXDemoState((s) => applyX3Q(s, 0))}>
                   Apply X
@@ -388,7 +388,7 @@ export function Ch04Protocol({
                 Z (Phase Flip): Spins the equator by 180°
               </h3>
               <p className="text-sm font-bold text-[#55507A] m-0">
-                Leaves <span className="font-mono">|0&gt;</span> alone and flips <span className="font-mono">|1&gt;</span>&apos;s phase by 180°. Here we start in a 50/50 mix:
+                Leaves <span className="font-mono">|0⟩</span> alone and flips <span className="font-mono">|1⟩</span>&apos;s phase by 180°. Here we start in a 50/50 mix:
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <span className="font-mono text-base font-bold px-3 py-1.5 rounded-[12px] bg-[#FFFFFF] border-[2.5px] border-[#1E1B3A]">
@@ -407,7 +407,7 @@ export function Ch04Protocol({
                 CNOT (Controlled-NOT): Conditional bit flip
               </h3>
               <p className="text-sm font-bold text-[#55507A] m-0">
-                If the <strong>Control</strong> qubit is <span className="font-mono">|1&gt;</span>, it flips the <strong>Target</strong> qubit. If Control is <span className="font-mono">|0&gt;</span>, Target stays put.
+                If the <strong>Control</strong> qubit is <span className="font-mono">|1⟩</span>, it flips the <strong>Target</strong> qubit. If Control is <span className="font-mono">|0⟩</span>, Target stays put.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button
@@ -420,13 +420,13 @@ export function Ch04Protocol({
                     setCnotDemoState(nextCtrl === 1 ? applyX3Q(base, 0) : base);
                   }}
                 >
-                  Toggle Control (currently |{cnotControl}&gt;)
+                  Toggle Control (currently |{cnotControl}⟩)
                 </Button>
                 <Button variant="bob" size="sm" onClick={() => setCnotDemoState((s) => applyCNOT3Q(s, 0, 1))}>
                   Apply CNOT
                 </Button>
                 <span className="font-mono text-sm font-bold px-3 py-1.5 rounded-[12px] bg-[#FFFFFF] border-[2.5px] border-[#1E1B3A]">
-                  Control: |{Math.round(cnotCtrlView.p1)}&gt; → Target: |{Math.round(cnotTgtView.p1)}&gt;
+                  Control: |{Math.round(cnotCtrlView.p1)}⟩ → Target: |{Math.round(cnotTgtView.p1)}⟩
                 </span>
               </div>
             </div>
@@ -437,7 +437,7 @@ export function Ch04Protocol({
             <div className="flex items-center gap-2">
               <StarIcon filled={starPredictHH} className="w-5 h-5 shrink-0" />
               <span className="font-display font-bold text-base text-[#1E1B3A]">
-                Checkpoint A: If you start with |0&gt; and apply H twice, what do you get?
+                Checkpoint A: If you start with |0⟩ and apply H twice, what do you get?
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -453,20 +453,20 @@ export function Ch04Protocol({
                 size="sm"
                 onClick={() => handleSelectPrediction('zero')}
               >
-                Always |0&gt;
+                Always |0⟩
               </Button>
               <Button
                 variant={hhPrediction === 'one' ? 'orange' : 'paper'}
                 size="sm"
                 onClick={() => handleSelectPrediction('one')}
               >
-                Always |1&gt;
+                Always |1⟩
               </Button>
             </div>
             {hhPrediction && (
               <p role="status" aria-live="polite" className="text-sm font-bold text-[#1E1B3A] m-0">
                 {hhPrediction === 'zero'
-                  ? 'Spot on! H undoes itself—the amplitudes interfere back to 100% |0>.'
+                  ? 'Spot on! H undoes itself—the amplitudes interfere back to 100% |0⟩.'
                   : 'Not quite—try clicking "Apply H" twice in the H Gate tab above to see what happens!'}
               </p>
             )}

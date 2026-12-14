@@ -19,6 +19,7 @@ import {
   applyZ3Q,
   createMessageBellState,
   createMessageUncorrelatedState,
+  describeRequiredFix,
   inspectQubit3Q,
   measureQubit3Q,
   measureUndoRecipePass,
@@ -49,7 +50,7 @@ const SECRET_PRESETS: Array<{ label: string; angles: BlochAngles }> = [
   { label: 'Tilted 75/25', angles: { thetaDeg: 60, phiDeg: 45 } },
   { label: 'Even mix (0°)', angles: { thetaDeg: 90, phiDeg: 0 } },
   { label: 'Flipped mix (180°)', angles: { thetaDeg: 90, phiDeg: 180 } },
-  { label: 'Mostly |0> (90/10)', angles: { thetaDeg: 37, phiDeg: 220 } },
+  { label: 'Mostly |0⟩ (90/10)', angles: { thetaDeg: 37, phiDeg: 220 } },
 ];
 
 export function Ch05Lab({
@@ -246,6 +247,9 @@ export function Ch05Lab({
   const aliceHasMeasured =
     step === 'measured' || step === 'sending' || step === 'arrived' || step === 'checked';
 
+  const secretP0Pct = Math.round(secretAmps.p0 * 100);
+  const secretIsFiftyFifty = secretP0Pct >= 40 && secretP0Pct <= 60;
+
   const handleContinue = () => {
     completeSection('ch05');
     const rect = ctaRef.current?.getBoundingClientRect();
@@ -338,7 +342,7 @@ export function Ch05Lab({
               </div>
 
               <div className="p-3 rounded-[14px] bg-[#E5F2FF] border-[2.5px] border-[#1E1B3A] font-mono text-xs sm:text-sm font-bold text-[#1E1B3A]">
-                Target secret: {Math.round(secretAmps.p0 * 100)}% |0&gt; · {Math.round(secretAmps.p1 * 100)}% |1&gt; · phase {Math.round(secretAngles.phiDeg)}°
+                Target secret: {Math.round(secretAmps.p0 * 100)}% |0⟩ · {Math.round(secretAmps.p1 * 100)}% |1⟩ · phase {Math.round(secretAngles.phiDeg)}°
               </div>
             </div>
           </div>
@@ -527,7 +531,7 @@ export function Ch05Lab({
                 <p className="font-mono text-sm font-bold text-[#1E1B3A] m-0">
                   {checkedFidelity >= 99
                     ? `Success! Fidelity = ${checkedFidelity}%. Bob rebuilt the exact state (and Alice's original copy was destroyed in Step 4).`
-                    : `Mismatch! Fidelity = ${checkedFidelity}%. Remember: bit 2 = ${classicalBits?.bit2} needs X, bit 1 = ${classicalBits?.bit1} needs Z. Click "Retry Bob's fix" to correct it!`}
+                    : `Mismatch! Fidelity = ${checkedFidelity}%. Your bits are ${classicalBits?.bit1 ?? 0}${classicalBits?.bit2 ?? 0}, so Bob needs: ${describeRequiredFix(classicalBits?.bit1 ?? 0, classicalBits?.bit2 ?? 0)}. Click "Retry Bob's fix" to correct it!`}
                 </p>
               </div>
             )}
@@ -544,9 +548,15 @@ export function Ch05Lab({
             </Badge>
           </div>
 
-          <p className="text-base font-bold text-[#55507A] mb-5">
-            What if Bob measures his qubit <strong>without waiting for Alice&apos;s two bits</strong>? Run 200 teleportations of your chosen secret state (<span className="font-mono text-[#1E1B3A]">{Math.round(secretAmps.p0 * 100)}% |0&gt;</span>) with the classical bits skipped vs included.
+          <p className="text-base font-bold text-[#55507A] mb-4">
+            What if Bob measures his qubit <strong>without waiting for Alice&apos;s two bits</strong>? Run 200 teleportations of your chosen secret state (<span className="font-mono text-[#1E1B3A]">{secretP0Pct}% |0⟩</span>) with the classical bits skipped vs included.
           </p>
+
+          {secretIsFiftyFifty && (
+            <p className="mb-4 p-3 rounded-[14px] bg-[#FFF1D6] border-[2.5px] border-[#1E1B3A] text-sm font-bold text-[#1E1B3A]">
+              This state is already 50/50 up/down, so pick Tilted 75/25 to see the difference.
+            </p>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <Button

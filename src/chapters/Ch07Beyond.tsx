@@ -24,9 +24,11 @@ import {
   measureQubit4Q,
   outerPairBellFidelity4Q,
   purifyPairMetrics,
+  runUncorrectedSwapSample4Q,
   sampleOuterPair4Q,
   type StateVector4Q,
 } from '../lib/quantum/engine4Q';
+import { describeRequiredFix } from '../lib/quantum/engine3Q';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import { CHECKPOINT_IDS, useProgressStore } from '../store/progress';
 
@@ -67,7 +69,11 @@ export function Ch07Beyond({ onStartOver }: Ch07BeyondProps) {
   const [repeaterBits, setRepeaterBits] = useState<{ bit1: 0 | 1; bit2: 0 | 1 } | null>(null);
   const [swapFixes, setSwapFixes] = useState<Array<'X' | 'Z'>>([]);
   const [preFixSwapState, setPreFixSwapState] = useState<StateVector4Q | null>(null);
-  const [swapSampleStats, setSwapSampleStats] = useState<{ agreed: number; total: number } | null>(null);
+  const [swapSampleStats, setSwapSampleStats] = useState<{
+    agreed: number;
+    total: number;
+    stage: SwapStage;
+  } | null>(null);
   const [swapVerifyMsg, setSwapVerifyMsg] = useState<string | null>(null);
 
   // Beat 3: Repeater chain (1..5 segments over 500 km)
@@ -143,24 +149,28 @@ export function Ch07Beyond({ onStartOver }: Ch07BeyondProps) {
 
   const handleSwapSample = () => {
     let agreed = 0;
-    const total = 20;
+    const total = 200;
     for (let i = 0; i < total; i += 1) {
-      const [a, b] = sampleOuterPair4Q(swapState);
+      const [a, b] = swapBitsArrived
+        ? sampleOuterPair4Q(swapState)
+        : runUncorrectedSwapSample4Q();
       if (a === b) agreed += 1;
     }
-    setSwapSampleStats({ agreed, total });
+    setSwapSampleStats({ agreed, total, stage: swapStage });
   };
 
   const handleBobSwapX = () => {
     if (swapStage !== 'arrived') return;
     setSwapState((s) => applyX4Q(s, 3));
     setSwapFixes((f) => [...f, 'X']);
+    setSwapSampleStats(null);
   };
 
   const handleBobSwapZ = () => {
     if (swapStage !== 'arrived') return;
     setSwapState((s) => applyZ4Q(s, 3));
     setSwapFixes((f) => [...f, 'Z']);
+    setSwapSampleStats(null);
   };
 
   const handleBobSwapAutoFix = () => {
@@ -171,6 +181,7 @@ export function Ch07Beyond({ onStartOver }: Ch07BeyondProps) {
     if (repeaterBits.bit2 === 1) applied.push('X');
     if (repeaterBits.bit1 === 1) applied.push('Z');
     setSwapFixes(applied);
+    setSwapSampleStats(null);
   };
 
   const handleVerifySwap = () => {
@@ -178,14 +189,17 @@ export function Ch07Beyond({ onStartOver }: Ch07BeyondProps) {
     const pct = Math.round(fid * 100);
     if (pct >= 99) {
       setSwapStage('verified');
+      setSwapSampleStats(null);
       setSwapVerifyMsg(
         'Bell fidelity = 100%! Alice and Bob now share (|00⟩+|11⟩)/√2 even though their qubits never met.',
       );
       earnStar(CHECKPOINT_IDS.CH07_ONE_SWAP);
       completeSection('ch07');
     } else {
+      const b1 = repeaterBits?.bit1 ?? 0;
+      const b2 = repeaterBits?.bit2 ?? 0;
       setSwapVerifyMsg(
-        `Bell fidelity = ${pct}%. Apply X if bit 2 = ${repeaterBits?.bit2} and Z if bit 1 = ${repeaterBits?.bit1}, then verify again!`,
+        `Bell fidelity = ${pct}%. Your bits are ${b1}${b2}, so Bob needs: ${describeRequiredFix(b1, b2)}. Then verify again!`,
       );
     }
   };
@@ -449,7 +463,7 @@ export function Ch07Beyond({ onStartOver }: Ch07BeyondProps) {
               Verify Bell pair
             </Button>
             <Button variant="sky" size="sm" onClick={handleSwapSample}>
-              Test 20 A–B pairs
+              Test 200 A–B pairs
             </Button>
           </div>
 
@@ -459,10 +473,12 @@ export function Ch07Beyond({ onStartOver }: Ch07BeyondProps) {
 
           {swapSampleStats && (
             <p className="p-3 rounded-[14px] bg-[#E5F2FF] border-[2.5px] border-[#1E1B3A] font-mono text-xs sm:text-sm font-bold text-[#1E1B3A] mb-3">
-              20 A–B samples: Agreed {swapSampleStats.agreed} / {swapSampleStats.total}.{' '}
-              {swapStage === 'verified'
+              200 A–B samples: Agreed {swapSampleStats.agreed} / {swapSampleStats.total}.{' '}
+              {swapSampleStats.stage === 'verified'
                 ? 'Perfect match—even though A and B never met!'
-                : 'Before the bits arrive & get fixed, Alice and Bob’s results look unrelated (~50% random match).'}
+                : swapSampleStats.stage === 'arrived'
+                  ? 'Apply the right fix, then verify.'
+                  : 'Before the bits arrive, each fresh swap gives unrelated ~50% random matches.'}
             </p>
           )}
 

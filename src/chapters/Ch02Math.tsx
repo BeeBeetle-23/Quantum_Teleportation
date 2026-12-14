@@ -326,7 +326,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
               Amplitudes are coordinates on a circle
             </h3>
             <p className="text-base font-bold text-[#55507A]">
-              Drag the arrow all the way around. Horizontal reach is the amplitude of <span className="font-mono text-[#1E1B3A]">|0&gt;</span>; vertical reach is the amplitude of <span className="font-mono text-[#1E1B3A]">|1&gt;</span>.
+              Drag the arrow all the way around. Horizontal reach is the amplitude of <span className="font-mono text-[#1E1B3A]">|0⟩</span>; vertical reach is the amplitude of <span className="font-mono text-[#1E1B3A]">|1⟩</span>.
             </p>
           </div>
 
@@ -386,10 +386,10 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                 />
 
                 {/* Axis labels */}
-                <text x="223" y={cCenter - 8} fontSize="12" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|0&gt;</text>
-                <text x={cCenter + 6} y="32" fontSize="12" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|1&gt;</text>
-                <text x="12" y={cCenter - 8} fontSize="11" fontWeight="700" fill="#55507A" fontFamily="JetBrains Mono">-|0&gt;</text>
-                <text x={cCenter + 6} y="242" fontSize="11" fontWeight="700" fill="#55507A" fontFamily="JetBrains Mono">-|1&gt;</text>
+                <text x="223" y={cCenter - 8} fontSize="12" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|0⟩</text>
+                <text x={cCenter + 6} y="32" fontSize="12" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|1⟩</text>
+                <text x="12" y={cCenter - 8} fontSize="11" fontWeight="700" fill="#55507A" fontFamily="JetBrains Mono">-|0⟩</text>
+                <text x={cCenter + 6} y="242" fontSize="11" fontWeight="700" fill="#55507A" fontFamily="JetBrains Mono">-|1⟩</text>
 
                 {/* State vector arrow */}
                 <line
@@ -484,7 +484,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                 Measure 100 times
               </Button>
               <span className="font-mono text-xs sm:text-sm font-bold text-[#55507A]">
-                Expected odds: {circleP0Pct}% |0&gt; · {circleP1Pct}% |1&gt; (sign doesn&apos;t change the bars!)
+                Expected odds: {circleP0Pct}% |0⟩ · {circleP1Pct}% |1⟩ (sign doesn&apos;t change the bars!)
               </span>
             </div>
             <MeasurementHistogram
@@ -518,7 +518,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
               An amplitude is a size at an angle
             </h3>
             <p className="text-base font-bold text-[#55507A]">
-              Negative wasn&apos;t the whole story—that was just a 180° flip. The <span className="font-mono text-[#1E1B3A]">|1&gt;</span> amplitude can spin around a full <strong>phase clock</strong>.
+              Negative wasn&apos;t the whole story—that was just a 180° flip. The <span className="font-mono text-[#1E1B3A]">|1⟩</span> amplitude can spin around a full <strong>phase clock</strong>.
             </p>
           </div>
 
@@ -529,7 +529,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                 ref={clockSvgRef}
                 viewBox="0 0 220 220"
                 role="img"
-                aria-label={`Phase clock for |1> amplitude at ${phaseDeg} degrees`}
+                aria-label={`Phase clock for |1⟩ amplitude at ${phaseDeg} degrees`}
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture(e.pointerId);
                   setDraggingClock(true);
@@ -571,7 +571,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                 />
               </svg>
               <span className="font-mono text-xs font-bold text-[#55507A]">
-                |1&gt; phase clock
+                |1⟩ phase clock
               </span>
             </div>
 
@@ -580,7 +580,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-[16px] bg-[#E5F2FF] border-[2.5px] border-[#1E1B3A]">
                   <span className="font-display font-bold text-sm text-[#55507A] block">
-                    Amplitude of |0&gt;
+                    Amplitude of |0⟩
                   </span>
                   <span className="font-mono font-bold text-lg text-[#1E1B3A]">
                     0.71 at 0°
@@ -588,7 +588,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                 </div>
                 <div className="p-3.5 rounded-[16px] bg-[#FFF0DB] border-[2.5px] border-[#1E1B3A]">
                   <span className="font-display font-bold text-sm text-[#55507A] block">
-                    Amplitude of |1&gt;
+                    Amplitude of |1⟩
                   </span>
                   <span className="font-mono font-bold text-lg text-[#1E1B3A]">
                     0.71 at {phaseDeg}°
@@ -597,7 +597,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
               </div>
 
               <Slider
-                label="Turn the |1> phase dial"
+                label="Turn the |1⟩ phase dial"
                 value={phaseDeg}
                 min={0}
                 max={360}
@@ -655,7 +655,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
               One map for mix and phase together
             </h3>
             <p className="text-base font-bold text-[#55507A]">
-              Tilt the Beat 1 circle upright and wrap the Beat 2 phase clock around its waist. That gives you a sphere: <strong>North = |0&gt;</strong>, <strong>South = |1&gt;</strong>, height = mix, spin around = phase.
+              Tilt the Beat 1 circle upright and wrap the Beat 2 phase clock around its waist. That gives you a sphere: <strong>North = |0⟩</strong>, <strong>South = |1⟩</strong>, height = mix, spin around = phase.
             </p>
           </div>
 
@@ -719,13 +719,13 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                   stroke="#1E1B3A"
                   strokeWidth="2.5"
                 />
-                <text x="122" y="38" fontSize="11" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|0&gt;</text>
-                <text x="122" y="191" fontSize="11" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|1&gt;</text>
+                <text x="122" y="38" fontSize="11" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|0⟩</text>
+                <text x="122" y="191" fontSize="11" fontWeight="700" fill="#1E1B3A" fontFamily="JetBrains Mono">|1⟩</text>
               </svg>
 
               <div className="space-y-3">
                 <p className="text-sm sm:text-base font-bold text-[#1E1B3A] m-0">
-                  Notice the clever fold: on the Beat 1 circle, <span className="font-mono">|0&gt;</span> and <span className="font-mono">|1&gt;</span> were 90° apart. On the sphere, they&apos;re opposite poles (180° apart), so the quarter-circle stretches pole-to-pole (<span className="font-mono">2g</span>) and negative amplitudes become the back half (<span className="font-mono">180° phase</span>).
+                  Notice the clever fold: on the Beat 1 circle, <span className="font-mono">|0⟩</span> and <span className="font-mono">|1⟩</span> were 90° apart. On the sphere, they&apos;re opposite poles (180° apart), so the quarter-circle stretches pole-to-pole (<span className="font-mono">2g</span>) and negative amplitudes become the back half (<span className="font-mono">180° phase</span>).
                 </p>
                 <Slider
                   label="Inspect the circle → sphere fold"
@@ -816,8 +816,8 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                     updateBlochManual({ thetaDeg, phiDeg: blochAngles.phiDeg })
                   }
                   valueDisplay={`${Math.round(blochAngles.thetaDeg)}°`}
-                  leftHint="0° |0>"
-                  rightHint="180° |1>"
+                  leftHint="0° |0⟩"
+                  rightHint="180° |1⟩"
                 />
                 <Slider
                   label="Phase (Spin around equator)"
@@ -909,7 +909,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                   </span>
                   {mysteryBit !== null && (
                     <Badge color={mysteryBit === 0 ? '#3A9BFF' : '#FF9A1F'}>
-                      Measured: |{mysteryBit}&gt; ({mysteryBit === 0 ? 'North' : 'South'})
+                      Measured: |{mysteryBit}⟩ ({mysteryBit === 0 ? 'North' : 'South'})
                     </Badge>
                   )}
                 </div>
@@ -992,7 +992,7 @@ export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch0
                       key={item.round}
                       className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFFFFF] border-[2px] border-[#1E1B3A]"
                     >
-                      R{item.round}: |{item.measuredBit}&gt; · {item.errorDeg}° off
+                      R{item.round}: |{item.measuredBit}⟩ · {item.errorDeg}° off
                     </span>
                   ))}
                 </div>

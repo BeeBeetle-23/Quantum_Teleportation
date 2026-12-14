@@ -13,6 +13,7 @@ import {
   outerPairBellFidelity4Q,
   outerPairOutcomeProbs4Q,
   purifyPairMetrics,
+  runUncorrectedSwapSample4Q,
   wernerPToFidelity,
 } from './engine4Q';
 
@@ -50,6 +51,24 @@ describe('4-qubit entanglement swapping simulator', () => {
         expect(finalProbs.p11).toBeCloseTo(0.5, 6);
       }
     }
+  });
+
+  it('gives roughly 50% agreement across fresh swaps when classical bits are not applied', () => {
+    let seed = 2027;
+    const lcg = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
+    const runs = 2000;
+    let agreed = 0;
+    for (let i = 0; i < runs; i += 1) {
+      const [a, b] = runUncorrectedSwapSample4Q(lcg);
+      if (a === b) agreed += 1;
+    }
+
+    expect(agreed / runs).toBeGreaterThan(0.46);
+    expect(agreed / runs).toBeLessThan(0.54);
   });
 });
 

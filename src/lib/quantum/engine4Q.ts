@@ -210,6 +210,20 @@ export function sampleOuterPair4Q(
   return [aRes.outcome, bRes.outcome];
 }
 
+/**
+ * Run a fresh entanglement swap through the repeater Bell measurement WITHOUT applying
+ * Bob's correction, then sample Alice (A) and Bob (B).
+ */
+export function runUncorrectedSwapSample4Q(
+  rng: () => number = Math.random,
+): [0 | 1, 0 | 1] {
+  let state = applyCNOT4Q(createTwoBellPairs4Q(), 1, 2);
+  state = applyH4Q(state, 1);
+  const r1 = measureQubit4Q(state, 1, rng);
+  const r2 = measureQubit4Q(r1.nextState, 2, rng);
+  return sampleOuterPair4Q(r2.nextState, rng);
+}
+
 /* ---------- Repeater distance, noise, and purification helpers ---------- */
 
 /**

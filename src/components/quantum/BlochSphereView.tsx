@@ -95,10 +95,10 @@ export function BlochSphereView({
       {/* Crisp corner pole legend */}
       <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
         <span className="px-2 py-0.5 rounded-full bg-[#3A9BFF] border-[2px] border-[#1E1B3A] font-mono text-[11px] font-bold text-[#1E1B3A]">
-          N: |0&gt;
+          N: |0⟩
         </span>
         <span className="px-2 py-0.5 rounded-full bg-[#FF9A1F] border-[2px] border-[#1E1B3A] font-mono text-[11px] font-bold text-[#1E1B3A]">
-          S: |1&gt;
+          S: |1⟩
         </span>
       </div>
 

@@ -17,8 +17,8 @@ export function MeasurementHistogram({
   zeros,
   ones,
   total = 100,
-  zeroLabel = '|0> results',
-  oneLabel = '|1> results',
+  zeroLabel = '|0⟩ results',
+  oneLabel = '|1⟩ results',
   emptyText = 'Click "Run 100 times"',
 }: MeasurementHistogramProps) {
   const hasData = zeros !== null && ones !== null;

@@ -69,8 +69,8 @@ export function QubitDial({
           step={1}
           onChange={onChange}
           valueDisplay={valueDisplay}
-          leftHint="|0> Sky"
-          rightHint="|1> Orange"
+          leftHint="|0⟩ Sky"
+          rightHint="|1⟩ Orange"
           trackBackground="linear-gradient(90deg, #3A9BFF 0 50%, #FF9A1F 50% 100%)"
         />
       )}

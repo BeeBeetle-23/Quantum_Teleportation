@@ -251,7 +251,7 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
                 Meet superposition
               </h3>
               <p className="text-base font-bold text-[#55507A]">
-                A qubit doesn&apos;t have to pick <span className="font-mono text-[#1E1B3A] bg-[#E5F2FF] px-1.5 py-0.5 rounded border border-[#1E1B3A]">|0&gt;</span> or <span className="font-mono text-[#1E1B3A] bg-[#FFF0DB] px-1.5 py-0.5 rounded border border-[#1E1B3A]">|1&gt;</span> yet. It can hold <strong>both ingredients at once, in some mix</strong>.
+                A qubit doesn&apos;t have to pick <span className="font-mono text-[#1E1B3A] bg-[#E5F2FF] px-1.5 py-0.5 rounded border border-[#1E1B3A]">|0⟩</span> or <span className="font-mono text-[#1E1B3A] bg-[#FFF0DB] px-1.5 py-0.5 rounded border border-[#1E1B3A]">|1⟩</span> yet. It can hold <strong>both ingredients at once, in some mix</strong>.
               </p>
             </div>
 
@@ -273,13 +273,13 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
                   onChange={handleDialChange}
                   valueDisplay={
                     dialValue === 0
-                      ? 'Pure |0>'
+                      ? 'Pure |0⟩'
                       : dialValue === 100
-                        ? 'Pure |1>'
+                        ? 'Pure |1⟩'
                         : 'Superposition'
                   }
-                  leftHint="|0> Sky"
-                  rightHint="|1> Orange"
+                  leftHint="|0⟩ Sky"
+                  rightHint="|1⟩ Orange"
                   trackBackground="linear-gradient(90deg, #3A9BFF 0 50%, #FF9A1F 50% 100%)"
                 />
 
@@ -308,7 +308,7 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
                 Square the amplitude to get the probability
               </h3>
               <p className="text-base font-bold text-[#55507A]">
-                Amplitudes aren&apos;t the odds directly—you square them. Adjust the dial below until <span className="font-mono text-[#1E1B3A]">|0&gt;</span> hits about <strong>75%</strong>.
+                Amplitudes aren&apos;t the odds directly—you square them. Adjust the dial below until <span className="font-mono text-[#1E1B3A]">|0⟩</span> hits about <strong>75%</strong>.
               </p>
             </div>
 
@@ -317,7 +317,7 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
               <div className="p-4 rounded-[18px] bg-[#E5F2FF] border-[3px] border-[#1E1B3A] shadow-[3px_3px_0px_#1E1B3A]">
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-display font-bold text-lg text-[#1E1B3A]">
-                    Chance of <span className="font-mono">|0&gt;</span>
+                    Chance of <span className="font-mono">|0⟩</span>
                   </span>
                   <span className="font-mono font-bold text-2xl text-[#1E1B3A]">
                     {p0Percent}%
@@ -331,7 +331,7 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
               <div className="p-4 rounded-[18px] bg-[#FFF0DB] border-[3px] border-[#1E1B3A] shadow-[3px_3px_0px_#1E1B3A]">
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-display font-bold text-lg text-[#1E1B3A]">
-                    Chance of <span className="font-mono">|1&gt;</span>
+                    Chance of <span className="font-mono">|1⟩</span>
                   </span>
                   <span className="font-mono font-bold text-2xl text-[#1E1B3A]">
                     {p1Percent}%
@@ -346,15 +346,15 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
             {/* Quick fine-tune dial right inside Beat 3 */}
             <div className="p-4 rounded-[16px] bg-[#FFF8EC] border-[2.5px] border-[#1E1B3A] mb-4">
               <Slider
-                label="Dial fine-tuner (Checkpoint: aim for 70%–80% on |0>)"
+                label="Dial fine-tuner (Checkpoint: aim for 70%–80% on |0⟩)"
                 value={dialValue}
                 min={0}
                 max={100}
                 step={1}
                 onChange={handleDialChange}
-                valueDisplay={`|0>: ${p0Percent}%`}
-                leftHint="100% |0>"
-                rightHint="100% |1>"
+                valueDisplay={`|0⟩: ${p0Percent}%`}
+                leftHint="100% |0⟩"
+                rightHint="100% |1⟩"
                 trackBackground="linear-gradient(90deg, #3A9BFF 0 50%, #FF9A1F 50% 100%)"
               />
             </div>
@@ -372,7 +372,7 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
               <p className="text-sm font-bold text-[#1E1B3A] m-0">
                 {starDial75
                   ? `Nice! At amplitude ${qubitState.alpha.toFixed(2)}, (${qubitState.alpha.toFixed(2)})² gives ${p0Percent}% chance of 0.`
-                  : `Checkpoint A: Slide the dial left until |0> lands between 70% and 80% (currently ${p0Percent}%).`}
+                  : `Checkpoint A: Slide the dial left until |0⟩ lands between 70% and 80% (currently ${p0Percent}%).`}
               </p>
             </div>
 
@@ -439,14 +439,14 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
                   className="w-28 h-28 rounded-full border-[4px] border-[#1E1B3A] shadow-[4px_4px_0px_#1E1B3A] flex items-center justify-center"
                 >
                   <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#FFF8EC] border-[3px] border-[#1E1B3A] font-mono text-2xl font-bold text-[#1E1B3A]">
-                    {collapsedOutcome === null ? '?' : `|${collapsedOutcome}>`}
+                    {collapsedOutcome === null ? '?' : `|${collapsedOutcome}⟩`}
                   </span>
                 </motion.div>
 
                 <span className="font-mono text-xs font-bold text-[#1E1B3A] text-center">
                   {collapsedOutcome === null
-                    ? `MIX: ${p0Percent}% |0> · ${p1Percent}% |1>`
-                    : `COLLAPSED TO |${collapsedOutcome}> (100%)`}
+                    ? `MIX: ${p0Percent}% |0⟩ · ${p1Percent}% |1⟩`
+                    : `COLLAPSED TO |${collapsedOutcome}⟩ (100%)`}
                 </span>
               </div>
 
@@ -472,8 +472,8 @@ export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: 
                   <div className="p-4 rounded-[16px] bg-[#FFF1D6] border-[2.5px] border-[#1E1B3A] space-y-2">
                     <p className="text-sm sm:text-base font-bold text-[#1E1B3A] m-0">
                       {measureClicksAfterCollapse === 0
-                        ? `Snap! It landed on |${collapsedOutcome}>. Try pressing MEASURE AGAIN—or try getting the mix back without pressing RESET.`
-                        : `Still |${collapsedOutcome}>! Every extra peek gives |${collapsedOutcome}>. Peeking changes it permanently.`}
+                        ? `Snap! It landed on |${collapsedOutcome}⟩. Try pressing MEASURE AGAIN—or try getting the mix back without pressing RESET.`
+                        : `Still |${collapsedOutcome}⟩! Every extra peek gives |${collapsedOutcome}⟩. Peeking changes it permanently.`}
                     </p>
                     {!unmeasureAttempted && (
                       <button

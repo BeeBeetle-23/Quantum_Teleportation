@@ -162,28 +162,31 @@ export function Hook({ onAdvance, ctaLabel = 'Show me how' }: HookProps) {
         <h1 className="sr-only">Teleport Canvas</h1>
         <div
           aria-hidden="true"
-          className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 max-w-3xl mb-6"
+          className="flex flex-col items-center gap-2 sm:gap-2.5 max-w-full mb-6"
         >
-          {TITLE_TILES.map((tile, idx) =>
-            tile.char === '\n' ? (
-              <span key={idx} className="basis-full h-1 sm:h-2" />
-            ) : (
-              <motion.span
-                key={idx}
-                initial={reducedMotion ? false : { y: -28, rotate: idx % 2 === 0 ? -8 : 8, opacity: 0 }}
-                animate={{ y: 0, rotate: idx % 2 === 0 ? -2 : 2, opacity: 1 }}
-                transition={
-                  reducedMotion
-                    ? { duration: 0 }
-                    : { type: 'spring', stiffness: 320, damping: 18, delay: idx * 0.035 }
-                }
-                style={{ backgroundColor: tile.bg }}
-                className="inline-flex items-center justify-center w-10 h-12 sm:w-15 sm:h-18 rounded-[14px] sm:rounded-[16px] border-[3px] border-[#1E1B3A] shadow-[4px_4px_0px_#1E1B3A] font-display text-2xl sm:text-4xl font-bold text-[#1E1B3A] select-none"
-              >
-                {tile.char}
-              </motion.span>
-            ),
-          )}
+          {[TITLE_TILES.slice(0, 8), TITLE_TILES.slice(9)].map((row, rowIdx) => (
+            <div key={rowIdx} className="flex flex-nowrap items-center justify-center gap-1 sm:gap-2.5">
+              {row.map((tile, idx) => {
+                const animIdx = rowIdx === 0 ? idx : idx + 9;
+                return (
+                  <motion.span
+                    key={idx}
+                    initial={reducedMotion ? false : { y: -28, rotate: animIdx % 2 === 0 ? -8 : 8, opacity: 0 }}
+                    animate={{ y: 0, rotate: animIdx % 2 === 0 ? -2 : 2, opacity: 1 }}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 320, damping: 18, delay: animIdx * 0.035 }
+                    }
+                    style={{ backgroundColor: tile.bg }}
+                    className="inline-flex items-center justify-center w-9 h-11 sm:w-15 sm:h-18 rounded-[10px] sm:rounded-[16px] border-[2.5px] sm:border-[3px] border-[#1E1B3A] shadow-[3px_3px_0px_#1E1B3A] sm:shadow-[4px_4px_0px_#1E1B3A] font-display text-xl sm:text-4xl font-bold text-[#1E1B3A] select-none shrink-0"
+                  >
+                    {tile.char}
+                  </motion.span>
+                );
+              })}
+            </div>
+          ))}
         </div>
 
         <p className="font-display text-xl sm:text-3xl font-semibold text-[#1E1B3A] max-w-xl mb-10 leading-snug">

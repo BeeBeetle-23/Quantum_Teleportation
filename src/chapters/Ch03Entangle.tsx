@@ -147,7 +147,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
         setTargetAMatched(true);
         setTargetStatusMsg('Target A matched! Ready for Target B.');
       } else {
-        setTargetStatusMsg('Not quite yet—hint: try Alice near 60% |0> and Bob near 40% |0>.');
+        setTargetStatusMsg('Not quite yet—hint: try Alice near 60% |0⟩ and Bob near 40% |0⟩.');
       }
       return;
     }
@@ -281,7 +281,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
               <div className="flex items-center justify-between mb-3">
                 <Badge color="#FF5C7A">Alice&apos;s Qubit</Badge>
                 <span className="font-mono text-xs font-bold text-[#1E1B3A]">
-                  {b1A0}% |0&gt; · {b1A1}% |1&gt;
+                  {b1A0}% |0⟩ · {b1A1}% |1⟩
                 </span>
               </div>
               <QubitDial
@@ -291,7 +291,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                 dialValue={b1AliceDial}
                 onChange={setB1AliceDial}
                 sliderLabel="Alice's dial"
-                valueDisplay={`${b1A0}% |0>`}
+                valueDisplay={`${b1A0}% |0⟩`}
                 caption=""
               />
             </div>
@@ -300,7 +300,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
               <div className="flex items-center justify-between mb-3">
                 <Badge color="#14C9A0">Bob&apos;s Qubit</Badge>
                 <span className="font-mono text-xs font-bold text-[#1E1B3A]">
-                  {b1B0}% |0&gt; · {b1B1}% |1&gt;
+                  {b1B0}% |0⟩ · {b1B1}% |1⟩
                 </span>
               </div>
               <QubitDial
@@ -310,7 +310,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                 dialValue={b1BobDial}
                 onChange={setB1BobDial}
                 sliderLabel="Bob's dial"
-                valueDisplay={`${b1B0}% |0>`}
+                valueDisplay={`${b1B0}% |0⟩`}
                 caption=""
               />
             </div>
@@ -346,7 +346,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                   />
                   <div className="relative flex items-center justify-between gap-2">
                     <span className="font-mono text-xl sm:text-2xl font-bold text-[#1E1B3A]">
-                      |{tile.key}&gt;
+                      |{tile.key}⟩
                     </span>
                     <span className="font-mono text-lg sm:text-xl font-bold text-[#1E1B3A]">
                       {tile.prob}%
@@ -361,7 +361,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
           </div>
 
           <div className="p-3.5 rounded-[14px] bg-[#FFF8EC] border-[2.5px] border-[#1E1B3A] font-mono text-xs sm:text-sm font-bold text-[#1E1B3A]">
-            Selected tile |{activeTileInfo.key}&gt;: Alice&apos;s {activeTileInfo.aPct}% × Bob&apos;s {activeTileInfo.bPct}% = {Math.round((activeTileInfo.aPct * activeTileInfo.bPct) / 100)}%
+            Selected tile |{activeTileInfo.key}⟩: Alice&apos;s {activeTileInfo.aPct}% × Bob&apos;s {activeTileInfo.bPct}% = {Math.round((activeTileInfo.aPct * activeTileInfo.bPct) / 100)}%
           </div>
         </Card>
 
@@ -418,7 +418,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                 max={100}
                 step={1}
                 onChange={setB2AliceDial}
-                valueDisplay={`${Math.round(b2AliceP0 * 100)}% |0>`}
+                valueDisplay={`${Math.round(b2AliceP0 * 100)}% |0⟩`}
               />
               <Slider
                 label="Bob's dial"
@@ -427,7 +427,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                 max={100}
                 step={1}
                 onChange={setB2BobDial}
-                valueDisplay={`${Math.round(b2BobP0 * 100)}% |0>`}
+                valueDisplay={`${Math.round(b2BobP0 * 100)}% |0⟩`}
               />
 
               <div className="grid grid-cols-2 gap-2.5">
@@ -438,7 +438,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                       key={k}
                       className="p-3 rounded-[14px] bg-[#FFFFFF] border-[2.5px] border-[#1E1B3A] flex items-center justify-between"
                     >
-                      <span className="font-mono font-bold text-sm text-[#55507A]">|{k}&gt;</span>
+                      <span className="font-mono font-bold text-sm text-[#55507A]">|{k}⟩</span>
                       <span className="font-mono font-bold text-base text-[#1E1B3A]">
                         {b2CurrentPct[key]}%
                       </span>
@@ -472,7 +472,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                           close ? 'bg-[#E3FAEE]' : 'bg-[#FFFFFF]',
                         ].join(' ')}
                       >
-                        <span className="font-mono font-bold text-sm text-[#1E1B3A]">|{k}&gt;</span>
+                        <span className="font-mono font-bold text-sm text-[#1E1B3A]">|{k}⟩</span>
                         <span className="font-mono font-bold text-base text-[#1E1B3A]">
                           {targetDisplay[key]}%
                         </span>
@@ -573,7 +573,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                     ].join(' ')}
                   >
                     <span className="w-9 h-9 rounded-full bg-[#FFF8EC] border-[2px] border-[#1E1B3A] flex items-center justify-center">
-                      {aliceMeasured ? `|${pairOutcome[0]}>` : '?'}
+                      {aliceMeasured ? `|${pairOutcome[0]}⟩` : '?'}
                     </span>
                   </div>
                 </div>
@@ -583,7 +583,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                   onClick={() => setAliceMeasured(true)}
                   disabled={aliceMeasured}
                 >
-                  {aliceMeasured ? `Alice got |${pairOutcome[0]}>` : 'MEASURE Alice'}
+                  {aliceMeasured ? `Alice got |${pairOutcome[0]}⟩` : 'MEASURE Alice'}
                 </Button>
               </div>
 
@@ -626,7 +626,7 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                     ].join(' ')}
                   >
                     <span className="w-9 h-9 rounded-full bg-[#FFF8EC] border-[2px] border-[#1E1B3A] flex items-center justify-center">
-                      {bobMeasured ? `|${pairOutcome[1]}>` : '?'}
+                      {bobMeasured ? `|${pairOutcome[1]}⟩` : '?'}
                     </span>
                   </div>
                   <Bob expression={bobMeasured ? 'happy' : 'neutral'} size={84} />
@@ -637,14 +637,14 @@ export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }:
                   onClick={() => setBobMeasured(true)}
                   disabled={bobMeasured}
                 >
-                  {bobMeasured ? `Bob got |${pairOutcome[1]}>` : 'MEASURE Bob'}
+                  {bobMeasured ? `Bob got |${pairOutcome[1]}⟩` : 'MEASURE Bob'}
                 </Button>
               </div>
             </div>
 
             {aliceMeasured && bobMeasured && (
               <p className="text-center font-mono text-sm font-bold text-[#1E1B3A] mt-4 mb-0">
-                Both landed on |{pairOutcome[0]}&gt;—same random answer! Click &ldquo;Fresh pair&rdquo; to try another.
+                Both landed on |{pairOutcome[0]}⟩—same random answer! Click &ldquo;Fresh pair&rdquo; to try another.
               </p>
             )}
           </div>
