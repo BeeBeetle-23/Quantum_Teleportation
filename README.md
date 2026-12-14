@@ -1,6 +1,6 @@
 # Teleport Canvas
 
-Live demo: https://teleportcanvas.vercel.app/
+Live demo: https://teleport-canvas.vercel.app/
 
 An interactive, scroll-driven course that teaches **quantum teleportation** and **entanglement swapping**. Built for the Quantum Communication track of our DAA hackathon: *show how qubits travel when they can't be copied.*
 
