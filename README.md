@@ -19,17 +19,6 @@ No equations to memorise. You learn by poking things: dials, spheres, shared coi
 
 Every chapter teaches only what it owns, with no repeats. The full ownership map lives in [`docs/SPEC.md`](docs/SPEC.md).
 
-## Status
-
-- [x] The Hook
-- [x] Chapter 01: The Quantum World
-- [ ] Chapter 02: The Mathematics
-- [ ] Chapter 03: Entanglement
-- [ ] Chapter 04: The Protocol
-- [ ] Chapter 05: Teleportation Lab
-- [ ] Chapter 06: Test Your Understanding
-- [ ] Chapter 07: Beyond Teleportation
-
 ## Tech stack
 
 - React + TypeScript + Vite
@@ -83,4 +72,5 @@ docs/SPEC.md             design system, stack and concept ownership map
 
 ## Team
 
-_Add team member names here._
+Sujeeth T
+Abishek R
