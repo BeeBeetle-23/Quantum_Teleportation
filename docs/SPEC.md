@@ -13,7 +13,7 @@ A single-page, scroll-driven course. Slow build-up, concise, intuitive, NOT math
   - paper: #FFF8EC (background), ink: #1E1B3A (text/outlines)
   - |0> sky: #3A9BFF, |1> sun-orange: #FF9A1F, superposition = hard-stop split of those two (not a smooth gradient)
   - Alice coral: #FF5C7A, Bob teal: #14C9A0, entanglement thread: #7B5CFF, success green: #3DDC84, warning yellow: #FFD23F
-  - Each chapter gets one accent colour from the above for its transition wipe and badge (Ch01 sky #3A9BFF, Ch02 sun yellow #FFD23F, Ch03 violet #7B5CFF, Ch04 Alice coral #FF5C7A).
+  - Each chapter gets one accent colour from the above for its transition wipe and badge (Ch01 sky #3A9BFF, Ch02 sun yellow #FFD23F, Ch03 violet #7B5CFF, Ch04 Alice coral #FF5C7A, Ch05 Bob teal #14C9A0, Ch06 Alice coral #FF5C7A, Ch07 violet #7B5CFF).
 - Type: Fredoka (headings, chunky and friendly), Nunito (body), JetBrains Mono (kets and numbers). Load via fontsource or Google Fonts.
 - Characters: Alice (coral) and Bob (teal) are simple geometric blob-characters drawn in inline SVG with 2-3 expressions each. They narrate with short speech bubbles. No other mascots.
 - Motion: springy, snappy (200-500ms UI, scrubbed scroll scenes for story). Respect prefers-reduced-motion (swap scenes for static states, keep interactions).
@@ -31,7 +31,7 @@ src/
   store/progress.ts
   styles/tokens.css
 docs/SPEC.md
-Each chapter is a self-contained component built from pinned/scrubbed "scenes". Chapters 04-07 currently exist as locked stub sections ("Coming soon", styled consistently) while Chapters 01-03 are active.
+Each chapter is a self-contained component built from pinned/scrubbed "scenes". The Hook and Chapters 01-07 are all active, with optional experimental gated reveal controlled by `src/config/features.ts` (`GATED_NAVIGATION`).
 
 ## Global UX
 - Slim top-left progress path: 8 stops (Hook + 7 chapters), current one highlighted, completed ones get a star. Clicking a completed stop scrolls to it.

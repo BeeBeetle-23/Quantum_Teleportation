@@ -18,6 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface HookProps {
   onAdvance: (targetId: SectionId, origin?: { x: number; y: number }) => void;
+  ctaLabel?: string;
 }
 
 const TITLE_TILES = [
@@ -38,7 +39,7 @@ const TITLE_TILES = [
   { char: 'S', bg: '#14C9A0' },
 ];
 
-export function Hook({ onAdvance }: HookProps) {
+export function Hook({ onAdvance, ctaLabel = 'Show me how' }: HookProps) {
   const reducedMotion = useReducedMotion();
   const completeSection = useProgressStore((s) => s.completeSection);
 
@@ -530,7 +531,7 @@ export function Hook({ onAdvance }: HookProps) {
             size="lg"
             onClick={handleContinue}
           >
-            Show me how
+            {ctaLabel}
             <ArrowRightIcon className="w-5 h-5" />
           </Button>
         </Card>

@@ -23,12 +23,13 @@ import type { SectionId } from './curriculum';
 
 interface Ch03EntangleProps {
   onAdvance: (targetId: SectionId, origin?: { x: number; y: number }) => void;
+  ctaLabel?: string;
 }
 
 const TARGET_A = { p00: 24, p01: 36, p10: 16, p11: 24 };
 const TARGET_B = { p00: 50, p01: 0, p10: 0, p11: 50 };
 
-export function Ch03Entangle({ onAdvance }: Ch03EntangleProps) {
+export function Ch03Entangle({ onAdvance, ctaLabel = 'Continue to Chapter 04' }: Ch03EntangleProps) {
   const reducedMotion = useReducedMotion();
   const ctaRef = useRef<HTMLButtonElement>(null);
   const envelopeTimerRef = useRef<number | null>(null);
@@ -863,7 +864,7 @@ export function Ch03Entangle({ onAdvance }: Ch03EntangleProps) {
 
           <div className="flex justify-end">
             <Button ref={ctaRef} variant="alice" size="lg" onClick={handleContinue}>
-              Continue to Chapter 04
+              {ctaLabel}
               <ArrowRightIcon className="w-5 h-5" />
             </Button>
           </div>

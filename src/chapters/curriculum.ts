@@ -68,7 +68,7 @@ export const CURRICULUM: ChapterMeta[] = [
     levelBadge: 'Level 04',
     teaser: 'Three qubits, two classical bits, and why no-cloning survives.',
     accentColor: '#FF5C7A',
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     id: 'ch05',
@@ -77,8 +77,8 @@ export const CURRICULUM: ChapterMeta[] = [
     title: 'Chapter 05 · Teleportation Lab',
     levelBadge: 'Level 05',
     teaser: 'Send your own mystery qubit—and see what breaks without the text.',
-    accentColor: '#FF9A1F',
-    comingSoon: true,
+    accentColor: '#14C9A0',
+    comingSoon: false,
   },
   {
     id: 'ch06',
@@ -87,8 +87,8 @@ export const CURRICULUM: ChapterMeta[] = [
     title: 'Chapter 06 · Test Your Understanding',
     levelBadge: 'Level 06',
     teaser: 'Catch subtle physics traps before you earn your teleport badge.',
-    accentColor: '#FFD23F',
-    comingSoon: true,
+    accentColor: '#FF5C7A',
+    comingSoon: false,
   },
   {
     id: 'ch07',
@@ -97,8 +97,8 @@ export const CURRICULUM: ChapterMeta[] = [
     title: 'Chapter 07 · Beyond Teleportation',
     levelBadge: 'Level 07',
     teaser: 'Swap entanglement across repeaters to build a quantum internet.',
-    accentColor: '#3DDC84',
-    comingSoon: true,
+    accentColor: '#7B5CFF',
+    comingSoon: false,
   },
 ];
 

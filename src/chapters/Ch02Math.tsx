@@ -28,6 +28,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface Ch02MathProps {
   onAdvance: (targetId: SectionId, origin?: { x: number; y: number }) => void;
+  ctaLabel?: string;
 }
 
 function randomMysteryPoint(): BlochAngles {
@@ -45,7 +46,7 @@ interface MysteryRoundResult {
   errorDeg: number;
 }
 
-export function Ch02Math({ onAdvance }: Ch02MathProps) {
+export function Ch02Math({ onAdvance, ctaLabel = 'Continue to Chapter 03' }: Ch02MathProps) {
   const reducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLElement>(null);
   const morphTriggerRef = useRef<HTMLDivElement>(null);
@@ -1017,7 +1018,7 @@ export function Ch02Math({ onAdvance }: Ch02MathProps) {
 
           <div className="flex justify-end">
             <Button ref={ctaRef} variant="warning" size="lg" onClick={handleContinue}>
-              Continue to Chapter 03
+              {ctaLabel}
               <ArrowRightIcon className="w-5 h-5" />
             </Button>
           </div>

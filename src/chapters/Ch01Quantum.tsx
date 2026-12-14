@@ -27,9 +27,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface Ch01QuantumProps {
   onAdvance: (targetId: SectionId, origin?: { x: number; y: number }) => void;
+  ctaLabel?: string;
 }
 
-export function Ch01Quantum({ onAdvance }: Ch01QuantumProps) {
+export function Ch01Quantum({ onAdvance, ctaLabel = 'Continue to Chapter 02' }: Ch01QuantumProps) {
   const reducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLElement>(null);
   const ctaRef = useRef<HTMLButtonElement>(null);
@@ -531,7 +532,7 @@ export function Ch01Quantum({ onAdvance }: Ch01QuantumProps) {
 
           <div className="flex justify-end">
             <Button ref={ctaRef} variant="sky" size="lg" onClick={handleContinue}>
-              Continue to Chapter 02
+              {ctaLabel}
               <ArrowRightIcon className="w-5 h-5" />
             </Button>
           </div>

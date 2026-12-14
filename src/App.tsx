@@ -15,7 +15,10 @@ import {
   ChapterTransition,
   type TransitionRequest,
 } from './components/transitions/ChapterTransition';
+import { Button } from './components/ui/Button';
+import { ResetIcon } from './components/ui/Icons';
 import { ProgressPath } from './components/ui/ProgressPath';
+import { GATED_NAVIGATION } from './config/features';
 import { useReducedMotion } from './lib/useReducedMotion';
 import { useProgressStore } from './store/progress';
 
@@ -25,7 +28,15 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const lenisRef = useRef<Lenis | null>(null);
   const setCurrentSection = useProgressStore((s) => s.setCurrentSection);
+  const unlockedSections = useProgressStore((s) => s.unlockedSections);
+  const unlockSection = useProgressStore((s) => s.unlockSection);
+  const resetProgress = useProgressStore((s) => s.resetProgress);
   const [transitionRequest, setTransitionRequest] = useState<TransitionRequest | null>(null);
+
+  const isVisible = useCallback(
+    (id: SectionId) => !GATED_NAVIGATION || unlockedSections.includes(id),
+    [unlockedSections],
+  );
 
   // Sync Lenis smooth scroll with GSAP ScrollTrigger (disabled when reduced motion is preferred)
   useEffect(() => {
@@ -56,6 +67,15 @@ export default function App() {
     };
   }, [reducedMotion]);
 
+  // Refresh ScrollTrigger and Lenis dimensions whenever newly unlocked chapters mount
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      lenisRef.current?.resize();
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [unlockedSections]);
+
   // Track which chapter section is currently centered in the viewport
   useEffect(() => {
     const triggers = CURRICULUM.map((chapter) => {
@@ -74,7 +94,7 @@ export default function App() {
     return () => {
       triggers.forEach((t) => t.kill());
     };
-  }, [setCurrentSection]);
+  }, [setCurrentSection, unlockedSections]);
 
   const scrollToSection = useCallback(
     (sectionId: SectionId, immediate = false) => {
@@ -93,17 +113,22 @@ export default function App() {
 
   const handleAdvance = useCallback(
     (targetId: SectionId, origin?: { x: number; y: number }) => {
+      if (GATED_NAVIGATION) {
+        unlockSection(targetId);
+      }
       setTransitionRequest({
         targetId,
         origin,
         nonce: Date.now(),
       });
     },
-    [],
+    [unlockSection],
   );
 
   const handleJumpDuringTransition = useCallback(
     (targetId: SectionId) => {
+      lenisRef.current?.resize();
+      ScrollTrigger.refresh();
       scrollToSection(targetId, true);
     },
     [scrollToSection],
@@ -111,8 +136,20 @@ export default function App() {
 
   const handleTransitionComplete = useCallback(() => {
     setTransitionRequest(null);
+    lenisRef.current?.resize();
     ScrollTrigger.refresh();
   }, []);
+
+  const handleStartOver = useCallback(() => {
+    resetProgress();
+    window.requestAnimationFrame(() => {
+      lenisRef.current?.resize();
+      ScrollTrigger.refresh();
+      scrollToSection('hook', true);
+    });
+  }, [resetProgress, scrollToSection]);
+
+  const gatedCtaLabel = GATED_NAVIGATION ? 'Show me more' : undefined;
 
   return (
     <div className="min-h-screen bg-[#FFF8EC] text-[#1E1B3A]">
@@ -123,23 +160,34 @@ export default function App() {
         Skip to course content
       </a>
 
-      <ProgressPath onNavigate={(id) => scrollToSection(id, false)} />
+      <ProgressPath
+        onNavigate={(id) => scrollToSection(id, false)}
+        onStartOver={handleStartOver}
+      />
 
       <main id="main-content" tabIndex={-1}>
-        <Hook onAdvance={handleAdvance} />
-        <Ch01Quantum onAdvance={handleAdvance} />
-        <Ch02Math onAdvance={handleAdvance} />
-        <Ch03Entangle onAdvance={handleAdvance} />
-        <Ch04Protocol />
-        <Ch05Lab />
-        <Ch06Quiz />
-        <Ch07Beyond />
+        {isVisible('hook') && <Hook onAdvance={handleAdvance} ctaLabel={gatedCtaLabel} />}
+        {isVisible('ch01') && <Ch01Quantum onAdvance={handleAdvance} ctaLabel={gatedCtaLabel} />}
+        {isVisible('ch02') && <Ch02Math onAdvance={handleAdvance} ctaLabel={gatedCtaLabel} />}
+        {isVisible('ch03') && <Ch03Entangle onAdvance={handleAdvance} ctaLabel={gatedCtaLabel} />}
+        {isVisible('ch04') && <Ch04Protocol onAdvance={handleAdvance} ctaLabel={gatedCtaLabel} />}
+        {isVisible('ch05') && <Ch05Lab onAdvance={handleAdvance} ctaLabel={gatedCtaLabel} />}
+        {isVisible('ch06') && <Ch06Quiz onAdvance={handleAdvance} ctaLabel={gatedCtaLabel} />}
+        {isVisible('ch07') && <Ch07Beyond onStartOver={handleStartOver} />}
       </main>
 
-      <footer className="border-t-[3px] border-[#1E1B3A] bg-[#FFF1D6] py-8 px-4 text-center">
+      <footer className="border-t-[3px] border-[#1E1B3A] bg-[#FFF1D6] py-8 px-4 text-center space-y-3">
         <p className="font-display font-semibold text-sm text-[#55507A] m-0">
           Teleport Canvas · Interactive Quantum Communication Course
         </p>
+        {GATED_NAVIGATION && (
+          <div>
+            <Button variant="paper" size="sm" onClick={handleStartOver}>
+              <ResetIcon className="w-4 h-4" />
+              Start over
+            </Button>
+          </div>
+        )}
       </footer>
 
       <ChapterTransition
