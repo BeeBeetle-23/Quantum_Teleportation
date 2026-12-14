@@ -7,7 +7,10 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { ArrowRightIcon, ResetIcon, StarIcon } from '../components/ui/Icons';
-import { ProgressBar } from '../components/ui/ProgressBar';
+import { AmplitudeBars } from '../components/quantum/AmplitudeBars';
+import { MeasureButton } from '../components/quantum/MeasureButton';
+import { MeasurementHistogram } from '../components/quantum/MeasurementHistogram';
+import { QubitDial } from '../components/quantum/QubitDial';
 import { Slider } from '../components/ui/Slider';
 import { SpeechBubble } from '../components/ui/SpeechBubble';
 import {
@@ -252,33 +255,11 @@ export function Ch01Quantum({ onAdvance }: Ch01QuantumProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] items-center gap-6">
-              {/* Chunky Dial Indicator */}
-              <div className="flex flex-col items-center gap-3">
-                <div className="relative w-40 h-40 rounded-full border-[4px] border-[#1E1B3A] shadow-[5px_5px_0px_#1E1B3A] overflow-hidden bg-[#FFF8EC]">
-                  {/* Hard-stop split circle reflecting the current mix */}
-                  <div
-                    style={{
-                      background: `linear-gradient(135deg, #3A9BFF 0 ${activeMixStop}%, #FF9A1F ${activeMixStop}% 100%)`,
-                    }}
-                    className="w-full h-full"
-                  />
-                  {/* Center dial needle */}
-                  <div
-                    style={{
-                      transform: `rotate(${orbAngleDeg - 45}deg)`,
-                    }}
-                    className="absolute inset-0 flex items-center justify-center transition-transform duration-100"
-                  >
-                    <div className="w-2 h-16 -mt-8 rounded-full bg-[#1E1B3A] border-2 border-[#FFF8EC]" />
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-7 h-7 rounded-full bg-[#FFF8EC] border-[3px] border-[#1E1B3A]" />
-                  </div>
-                </div>
-                <span className="font-mono text-xs font-bold text-[#55507A]">
-                  Qubit state mix
-                </span>
-              </div>
+              <QubitDial
+                p0Percent={activeMixStop}
+                needleDeg={orbAngleDeg - 45}
+                showSlider={false}
+              />
 
               {/* Slider + Amplitude Bars */}
               <div className="space-y-5">
@@ -301,24 +282,10 @@ export function Ch01Quantum({ onAdvance }: Ch01QuantumProps) {
                   trackBackground="linear-gradient(90deg, #3A9BFF 0 50%, #FF9A1F 50% 100%)"
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-3.5 rounded-[16px] bg-[#E5F2FF] border-[2.5px] border-[#1E1B3A]">
-                    <ProgressBar
-                      label="Amplitude of 0"
-                      value={qubitState.alpha * 100}
-                      valueText={qubitState.alpha.toFixed(2)}
-                      color="#3A9BFF"
-                    />
-                  </div>
-                  <div className="p-3.5 rounded-[16px] bg-[#FFF0DB] border-[2.5px] border-[#1E1B3A]">
-                    <ProgressBar
-                      label="Amplitude of 1"
-                      value={qubitState.beta * 100}
-                      valueText={qubitState.beta.toFixed(2)}
-                      color="#FF9A1F"
-                    />
-                  </div>
-                </div>
+                <AmplitudeBars
+                  alpha={qubitState.alpha}
+                  beta={qubitState.beta}
+                />
               </div>
             </div>
           </Card>
@@ -485,9 +452,10 @@ export function Ch01Quantum({ onAdvance }: Ch01QuantumProps) {
               {/* Action buttons + feedback */}
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button variant="warning" size="lg" onClick={handleMeasure}>
-                    {collapsedOutcome === null ? 'MEASURE' : 'MEASURE AGAIN'}
-                  </Button>
+                  <MeasureButton
+                    collapsed={collapsedOutcome !== null}
+                    onClick={handleMeasure}
+                  />
 
                   <Button variant="paper" onClick={handleResetMeasurement}>
                     <ResetIcon className="w-4 h-4" />
@@ -538,31 +506,11 @@ export function Ch01Quantum({ onAdvance }: Ch01QuantumProps) {
             </div>
 
             {/* Live 100-shot Histogram */}
-            <div className="p-4 sm:p-5 rounded-[18px] bg-[#FFF8EC] border-[3px] border-[#1E1B3A]">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="font-display font-bold text-base text-[#1E1B3A]">
-                  100 fresh qubits prepared from your dial ({p0Percent}% / {p1Percent}%)
-                </span>
-                <span className="font-mono text-xs font-bold text-[#55507A]">
-                  {histogram ? `n = ${histogram.zeros + histogram.ones}` : 'Click "Run 100 times"'}
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                <ProgressBar
-                  label="|0> results"
-                  value={histogram ? histogram.zeros : 0}
-                  valueText={histogram ? `${histogram.zeros} / 100` : '—'}
-                  color="#3A9BFF"
-                />
-                <ProgressBar
-                  label="|1> results"
-                  value={histogram ? histogram.ones : 0}
-                  valueText={histogram ? `${histogram.ones} / 100` : '—'}
-                  color="#FF9A1F"
-                />
-              </div>
-            </div>
+            <MeasurementHistogram
+              title={`100 fresh qubits prepared from your dial (${p0Percent}% / ${p1Percent}%)`}
+              zeros={histogram ? histogram.zeros : null}
+              ones={histogram ? histogram.ones : null}
+            />
           </Card>
         </div>
 

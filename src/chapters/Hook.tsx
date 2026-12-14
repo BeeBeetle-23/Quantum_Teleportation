@@ -21,15 +21,21 @@ interface HookProps {
 }
 
 const TITLE_TILES = [
-  { char: 'Q', bg: '#3A9BFF' },
-  { char: 'U', bg: '#FF9A1F' },
-  { char: 'B', bg: '#FFF8EC' },
-  { char: 'I', bg: '#FF5C7A' },
-  { char: 'T', bg: '#14C9A0' },
-  { char: ' ', bg: 'transparent' },
-  { char: 'L', bg: '#FFD23F' },
+  { char: 'T', bg: '#3A9BFF' },
+  { char: 'E', bg: '#FF9A1F' },
+  { char: 'L', bg: '#FFF8EC' },
+  { char: 'E', bg: '#FF5C7A' },
+  { char: 'P', bg: '#14C9A0' },
+  { char: 'O', bg: '#FFD23F' },
+  { char: 'R', bg: '#3A9BFF' },
+  { char: 'T', bg: '#FF9A1F' },
+  { char: '\n', bg: 'transparent' },
+  { char: 'C', bg: '#7B5CFF' },
+  { char: 'A', bg: '#3DDC84' },
+  { char: 'N', bg: '#FFD23F' },
+  { char: 'V', bg: '#FF5C7A' },
   { char: 'A', bg: '#3A9BFF' },
-  { char: 'B', bg: '#FF9A1F' },
+  { char: 'S', bg: '#14C9A0' },
 ];
 
 export function Hook({ onAdvance }: HookProps) {
@@ -152,14 +158,14 @@ export function Hook({ onAdvance }: HookProps) {
           Interactive Course · Quantum Communication
         </Badge>
 
-        <h1 className="sr-only">Qubit Lab</h1>
+        <h1 className="sr-only">Teleport Canvas</h1>
         <div
           aria-hidden="true"
-          className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-2xl mb-6"
+          className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 max-w-3xl mb-6"
         >
           {TITLE_TILES.map((tile, idx) =>
-            tile.char === ' ' ? (
-              <span key={idx} className="w-4 sm:w-7" />
+            tile.char === '\n' ? (
+              <span key={idx} className="basis-full h-1 sm:h-2" />
             ) : (
               <motion.span
                 key={idx}
@@ -168,10 +174,10 @@ export function Hook({ onAdvance }: HookProps) {
                 transition={
                   reducedMotion
                     ? { duration: 0 }
-                    : { type: 'spring', stiffness: 320, damping: 18, delay: idx * 0.045 }
+                    : { type: 'spring', stiffness: 320, damping: 18, delay: idx * 0.035 }
                 }
                 style={{ backgroundColor: tile.bg }}
-                className="inline-flex items-center justify-center w-12 h-14 sm:w-16 sm:h-20 rounded-[16px] border-[3px] border-[#1E1B3A] shadow-[4px_4px_0px_#1E1B3A] font-display text-3xl sm:text-5xl font-bold text-[#1E1B3A] select-none"
+                className="inline-flex items-center justify-center w-10 h-12 sm:w-15 sm:h-18 rounded-[14px] sm:rounded-[16px] border-[3px] border-[#1E1B3A] shadow-[4px_4px_0px_#1E1B3A] font-display text-2xl sm:text-4xl font-bold text-[#1E1B3A] select-none"
               >
                 {tile.char}
               </motion.span>

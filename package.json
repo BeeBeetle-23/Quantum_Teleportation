@@ -13,11 +13,14 @@
     "@fontsource/fredoka": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/nunito": "^5.2.5",
+    "@react-three/fiber": "^9.8.2",
+    "@types/three": "^0.187.0",
     "framer-motion": "^12.4.7",
     "gsap": "^3.12.7",
     "lenis": "^1.2.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "three": "^0.187.0",
     "zustand": "^5.0.3"
   },
   "devDependencies": {

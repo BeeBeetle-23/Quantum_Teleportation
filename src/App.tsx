@@ -128,8 +128,8 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <Hook onAdvance={handleAdvance} />
         <Ch01Quantum onAdvance={handleAdvance} />
-        <Ch02Math />
-        <Ch03Entangle />
+        <Ch02Math onAdvance={handleAdvance} />
+        <Ch03Entangle onAdvance={handleAdvance} />
         <Ch04Protocol />
         <Ch05Lab />
         <Ch06Quiz />
@@ -138,7 +138,7 @@ export default function App() {
 
       <footer className="border-t-[3px] border-[#1E1B3A] bg-[#FFF1D6] py-8 px-4 text-center">
         <p className="font-display font-semibold text-sm text-[#55507A] m-0">
-          Qubit Lab · Built for Teleport Canvas (Prologue + Chapter 01 active)
+          Teleport Canvas · Interactive Quantum Communication Course
         </p>
       </footer>
 

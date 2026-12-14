@@ -5,6 +5,11 @@ import type { SectionId } from '../chapters/curriculum';
 export const CHECKPOINT_IDS = {
   CH01_DIAL_75: 'ch01-dial-75',
   CH01_NO_UNMEASURE: 'ch01-no-unmeasure',
+  CH02_FLIPPED_MIX: 'ch02-flipped-mix',
+  CH02_MYSTERY_3_ROUNDS: 'ch02-mystery-3-rounds',
+  CH03_GRID_CHALLENGE: 'ch03-grid-challenge',
+  CH03_RUN_100_PAIRS: 'ch03-run-100-pairs',
+  CH03_NOT_TELEPHONE: 'ch03-not-telephone',
 } as const;
 
 interface ProgressState {

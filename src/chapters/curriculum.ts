@@ -46,9 +46,9 @@ export const CURRICULUM: ChapterMeta[] = [
     shortTitle: 'Math',
     title: 'Chapter 02 · The Mathematics',
     levelBadge: 'Level 02',
-    teaser: 'Meet complex phases and spin states around the Bloch sphere.',
-    accentColor: '#7B5CFF',
-    comingSoon: true,
+    teaser: 'Meet arrows, phase clocks, and spin states around the Bloch sphere.',
+    accentColor: '#FFD23F',
+    comingSoon: false,
   },
   {
     id: 'ch03',
@@ -57,8 +57,8 @@ export const CURRICULUM: ChapterMeta[] = [
     title: 'Chapter 03 · Entanglement',
     levelBadge: 'Level 03',
     teaser: 'Two qubits, one shared coin flip—still zero faster-than-light texting.',
-    accentColor: '#FF5C7A',
-    comingSoon: true,
+    accentColor: '#7B5CFF',
+    comingSoon: false,
   },
   {
     id: 'ch04',
@@ -67,7 +67,7 @@ export const CURRICULUM: ChapterMeta[] = [
     title: 'Chapter 04 · The Protocol',
     levelBadge: 'Level 04',
     teaser: 'Three qubits, two classical bits, and why no-cloning survives.',
-    accentColor: '#14C9A0',
+    accentColor: '#FF5C7A',
     comingSoon: true,
   },
   {

@@ -13,13 +13,13 @@ A single-page, scroll-driven course. Slow build-up, concise, intuitive, NOT math
   - paper: #FFF8EC (background), ink: #1E1B3A (text/outlines)
   - |0> sky: #3A9BFF, |1> sun-orange: #FF9A1F, superposition = hard-stop split of those two (not a smooth gradient)
   - Alice coral: #FF5C7A, Bob teal: #14C9A0, entanglement thread: #7B5CFF, success green: #3DDC84, warning yellow: #FFD23F
-  - Each chapter gets one accent colour from the above for its transition wipe and badge.
+  - Each chapter gets one accent colour from the above for its transition wipe and badge (Ch01 sky #3A9BFF, Ch02 sun yellow #FFD23F, Ch03 violet #7B5CFF, Ch04 Alice coral #FF5C7A).
 - Type: Fredoka (headings, chunky and friendly), Nunito (body), JetBrains Mono (kets and numbers). Load via fontsource or Google Fonts.
 - Characters: Alice (coral) and Bob (teal) are simple geometric blob-characters drawn in inline SVG with 2-3 expressions each. They narrate with short speech bubbles. No other mascots.
 - Motion: springy, snappy (200-500ms UI, scrubbed scroll scenes for story). Respect prefers-reduced-motion (swap scenes for static states, keep interactions).
 
 ## Tech stack
-Vite + React + TypeScript, Tailwind CSS (tokens mapped to the CSS variables above), GSAP + ScrollTrigger (scroll-driven scenes, pinning, scrubbed timelines), Lenis (smooth scroll, synced with ScrollTrigger), Framer Motion (UI micro-interactions), Zustand (progress state, persisted to localStorage). Three.js / react-three-fiber only later for the Bloch sphere (Chapter 02), do NOT install it now. Keep dependencies minimal.
+Vite + React + TypeScript, Tailwind CSS (tokens mapped to the CSS variables above), GSAP + ScrollTrigger (scroll-driven scenes, pinning, scrubbed timelines), Lenis (smooth scroll, synced with ScrollTrigger), Framer Motion (UI micro-interactions), Zustand (progress state, persisted to localStorage), `three` + `@react-three/fiber` (Bloch sphere in Chapter 02 only, lazy-loaded via `React.lazy`). Keep dependencies minimal.
 
 ## Structure
 src/
@@ -31,7 +31,7 @@ src/
   store/progress.ts
   styles/tokens.css
 docs/SPEC.md
-Each chapter is a self-contained component built from pinned/scrubbed "scenes". Chapters 02-07 exist as locked stub sections ("Coming soon", styled consistently) so navigation and transitions already work end to end.
+Each chapter is a self-contained component built from pinned/scrubbed "scenes". Chapters 04-07 currently exist as locked stub sections ("Coming soon", styled consistently) while Chapters 01-03 are active.
 
 ## Global UX
 - Slim top-left progress path: 8 stops (Hook + 7 chapters), current one highlighted, completed ones get a star. Clicking a completed stop scrolls to it.
